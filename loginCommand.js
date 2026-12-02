@@ -3,6 +3,7 @@ import agentfirstLoginCommand from '@monorepool/agentfirst/loginCommand.js'
 import { setApiKeyForTutorializerClient } from '@tutorializer/client/apiKey.js'
 import get from '@tutorializer/client/get.js'
 
+import brand from './brand.js'
 import getApiUrl from './getApiUrl.js'
 import getAppUrl from './getAppUrl.js'
 import packageJson from './package.json' with { type: 'json' }
@@ -37,6 +38,7 @@ async function verify() {
 // browser on this machine.
 export default function loginCommand() {
   return agentfirstLoginCommand({
+    ...brand,
     binaryName: 'tutorializer',
     appUrl: getAppUrl(),
     getApiUrl,

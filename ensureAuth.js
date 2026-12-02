@@ -11,6 +11,7 @@ import {
   setRefreshTokenForTutorializerClient,
 } from '@tutorializer/client/refreshToken.js'
 
+import brand from './brand.js'
 import getApiUrl from './getApiUrl.js'
 import getAppUrl from './getAppUrl.js'
 import packageJson from './package.json' with { type: 'json' }
@@ -76,6 +77,7 @@ export default async function ensureAuth() {
     // headless. It also prints a one-time code, so a terminal on a remote
     // desktop can be logged in from a phone.
     await loginWithBrowser({
+      ...brand,
       appUrl: getAppUrl(),
       getApiUrl,
       binaryName: 'tutorializer',
